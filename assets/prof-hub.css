@@ -1,0 +1,50 @@
+.hub-header{min-height:88px;height:auto;padding-block:14px}
+.hub-nav{display:flex;align-items:center;gap:0.3rem 1.25rem;flex-wrap:wrap;font-weight:650;font-size:0.92rem}
+.hub-nav a{display:inline-flex;min-height:44px;align-items:center;text-decoration-thickness:2px;text-underline-offset:0.35em}
+.hub-nav a[aria-current=page]{color:var(--brand);text-decoration:underline}
+.hub-nav a:hover{text-decoration:underline}
+.hub-main{padding-bottom:clamp(3rem,6vw,5rem)}
+.hub-lead{display:flex;align-items:center;justify-content:space-between;gap:2rem;min-height:248px;padding:clamp(2rem,5vw,3.75rem);margin:1.3rem 0 clamp(2.5rem,6vw,4.5rem);border-radius:clamp(1rem,3vw,2rem);background:linear-gradient(112deg,#e9edf9,#f0f4fb 66%,#e0ebf2);overflow:hidden}
+.hub-lead .eyebrow{margin-bottom:.9rem}
+.hub-lead h1{margin:0 0 1rem;font-size:clamp(2.6rem,6.3vw,5.1rem);line-height:1.02;letter-spacing:-.06em;font-weight:750;overflow-wrap:anywhere}
+.hub-lead p:last-child{font-size:clamp(1rem,2vw,1.2rem);color:#434d65;margin:0;max-width:58ch}
+.hub-lead-mark{width:clamp(58px,13vw,144px);height:auto;aspect-ratio:1;object-fit:cover;border-radius:22%;opacity:.17;transform:rotate(-11deg);flex:none;mix-blend-mode:multiply}
+.hub-section+.hub-section{margin-top:clamp(2.25rem,6vw,4.5rem)}
+.hub-section h2,.hub-panel-heading{margin-bottom:1.15rem;font-size:clamp(1.65rem,4vw,2.55rem);font-weight:750;letter-spacing:-.045em}
+.hub-cards,.hub-rows{list-style:none;padding:0;margin:0}
+.hub-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,14rem),1fr));gap:1rem}
+.hub-card,.hub-note{padding:clamp(1rem,3vw,1.55rem);border:1px solid var(--line);border-radius:1rem;background:#fff}
+.hub-card h3,.hub-row h3{margin:0;font-size:1.14rem;font-weight:720;letter-spacing:-.025em}
+.hub-card p,.hub-note p,.hub-row p{margin:.45rem 0 0;color:#50596b}
+.hub-card p+.hub-link,.hub-note p+.hub-link,.hub-note p+.hub-links{margin-top:.65rem}
+.hub-rows{overflow:hidden;border:1px solid var(--line);border-radius:1rem;background:#fff}
+.hub-row{display:flex;align-items:center;justify-content:space-between;gap:.6rem 1.2rem;padding:.8rem clamp(.9rem,3vw,1.5rem);min-height:68px}
+.hub-row+.hub-row{border-top:1px solid var(--line)}
+.hub-row p{font-size:.93rem;margin:.2rem 0 0}
+.hub-status{flex:none;border-radius:999px;background:#edf0f6;color:#444f62;padding:.24rem .62rem;font-size:.76rem;font-weight:650}
+.hub-dept-link,.hub-link{display:inline-flex;align-items:center;gap:.5rem;min-height:40px;color:var(--brand);font-weight:650}
+.hub-link svg{flex:none}
+.hub-link:hover,.hub-dept-link:hover{text-decoration:underline;text-underline-offset:.23em}
+.hub-dept-link{min-height:30px;line-height:1.3}
+.hub-links{display:flex;gap:.3rem 1.2rem;flex-wrap:wrap}
+.hub-tabs{display:flex;gap:.3rem;flex-wrap:wrap;margin:0 0 1.5rem}
+.hub-tabs a{display:inline-flex;align-items:center;min-height:44px;border:1px solid var(--line);border-radius:999px;padding:.5rem 1rem;color:var(--brand);font-weight:710}
+.hub-tabs [aria-selected=true]{background:var(--brand);border-color:var(--brand);color:#fff}
+.hub-project-panel+.hub-project-panel{margin-top:2.5rem}
+.hub-project-panel[hidden]{display:none!important}
+.hub-project-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(.9rem,3vw,1.5rem)}
+.hub-project-card{overflow:hidden;background:#fff;border:1px solid var(--line);border-radius:1.25rem}
+.hub-project-card img{width:100%;height:auto;aspect-ratio:16/8;object-fit:cover;display:block;background:#b4cad4}
+.hub-project-card>div{padding:clamp(1rem,3vw,1.5rem)}
+.hub-project-card h3{margin:.5rem 0;font-weight:750}
+.hub-project-card p{margin:0;color:#50596b}
+.hub-project-card .hub-project-label{font-size:.76rem;font-weight:750;text-transform:uppercase;letter-spacing:.09em;color:var(--brand)}
+.hub-photo-credit{margin:.9rem 0 0;color:#50596b;font-size:.78rem}
+@media(max-width:680px){
+ .hub-header{justify-content:flex-start;gap:.4rem;flex-wrap:wrap}
+ .hub-nav{width:100%;gap:0 .9rem;font-size:.85rem}
+ .hub-lead{padding:1.6rem 1.2rem;min-height:0}
+ .hub-lead-mark{display:none}
+ .hub-row{flex-wrap:wrap}
+ .hub-project-grid{grid-template-columns:1fr}
+}

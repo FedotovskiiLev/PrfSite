@@ -1,0 +1,28 @@
+/* Shared department photo slots; original department palettes stay in styles.css. */
+.department-review-gallery{min-width:0;position:relative;margin:0;border:1px solid var(--line);border-radius:22px;background:var(--soft);overflow:hidden}
+.department-review-gallery .carousel-viewport{touch-action:pan-y pinch-zoom}
+.department-review-gallery .carousel-slide{position:relative}
+.department-review-gallery .carousel-slide[hidden]{display:none}
+.department-review-gallery img{display:block;width:100%;height:100%;object-fit:cover}
+.department-review-gallery .carousel-controls{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:8px 12px;background:var(--soft)}
+.department-review-gallery .carousel-arrow{display:grid;place-items:center;min-width:44px;min-height:44px;color:var(--brand);border:1px solid var(--line);border-radius:12px;background:var(--paper);font:inherit;font-size:24px;cursor:pointer}
+.department-review-gallery .carousel-arrow:hover{background:var(--brand);color:#fff}
+.department-review-gallery .carousel-count{color:var(--brand);font-size:14px;font-variant-numeric:tabular-nums}
+.department-review-gallery:focus-visible,.department-review-gallery button:focus-visible{outline:3px solid var(--brand);outline-offset:-3px}
+.department-review-gallery .photo-note{position:absolute;left:12px;bottom:12px;margin:0;background:#101925e8;color:#fff;border-radius:999px;padding:5px 10px;font-size:12px;line-height:1.25}
+.department-after{margin-block:48px 64px}
+.department-after .carousel-viewport{aspect-ratio:auto;background:var(--soft)}
+.department-after .carousel-slide:not([hidden]){display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr)}
+.department-after .carousel-slide img{aspect-ratio:16/9}
+.department-after .case-copy{display:grid;align-content:center;padding:clamp(16px,4vw,48px);min-width:0;background:var(--soft)}
+.department-after .case-copy h3{margin:.5rem 0;font-size:clamp(1.35rem,3vw,2rem);color:var(--brand)}
+.department-after .case-copy p{margin:0;line-height:1.5}
+.department-after .case-copy .eyebrow{color:var(--brand)}
+.food-hero .food-tagline{color:var(--brand);font-size:clamp(1.25rem,3.5vw,1.7rem);font-weight:750;margin:.5em 0}
+@media(max-width:660px){
+ .department-after{margin-block:32px 48px}
+ .department-after .carousel-slide:not([hidden]){grid-template-columns:minmax(0,1fr)}
+ .department-review-gallery .carousel-controls{padding:6px 10px}
+}
+.department-after .carousel-slide{height:auto}
+.department-after .carousel-slide img{height:auto}

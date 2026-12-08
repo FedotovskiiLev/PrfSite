@@ -1,8 +1,8 @@
-/* Homepage only: seven lanes descend through the entire content canvas.
+/* Homepage only: nine lanes descend through the entire content canvas.
    The decoration never receives input; content stays in normal document flow. */
 .home-page .header::after{
  content:'';display:block;height:4px;
- background:linear-gradient(to right,#DF3E3E 0 14.285714%,#E34892 14.285714% 28.571429%,#F2CA36 28.571429% 42.857143%,#2F9357 42.857143% 57.142857%,#147AD6 57.142857% 71.428571%,#168B8D 71.428571% 85.714286%,#8853CA 85.714286% 100%)
+ background:linear-gradient(to right,#DF3E3E 0.0000% 11.1111%,#E34892 11.1111% 22.2222%,#F2CA36 22.2222% 33.3333%,#2F9357 33.3333% 44.4444%,#147AD6 44.4444% 55.5556%,#168B8D 55.5556% 66.6667%,#8853CA 66.6667% 77.7778%,#C56536 77.7778% 88.8889%,#596AC3 88.8889% 100.0000%)
 }
 .home-page .header{border-bottom:0}
 .home-scene{position:relative;isolation:isolate}
@@ -29,7 +29,7 @@
  .home-page .text-hero>div,.home-page .text-about .about-copy{border-radius:14px;padding:20px}
  .home-page #departments .section-heading{padding:16px 20px}
 }
-/* Tinted glass keeps each identity in the accent edge, while the seven
+/* Tinted glass keeps each identity in the accent edge, while the nine
    background bands remain visible through the cards. Dark copy stays legible. */
 .home-page .dept-card[data-department]{
  background:rgba(255,255,255,.78);
@@ -74,3 +74,28 @@
  .home-page .dept-card[data-department]{background-color:rgba(255,255,255,.58);background-color:color-mix(in srgb,var(--soft) 58%,transparent)}
  .home-page .dept-card[data-department]:hover,.home-page .dept-card[data-department]:focus-visible{background-color:rgba(255,255,255,.72);background-color:color-mix(in srgb,var(--soft) 72%,transparent)}
 }
+
+.home-watermarks{position:absolute;inset:0;z-index:-1;pointer-events:none;overflow:hidden;color:#12557a}
+.home-watermarks>*{position:absolute}
+.home-watermarks img{border-radius:50%;opacity:.09;mix-blend-mode:multiply}
+.home-watermarks .wm-main{top:2%;right:-2%;width:clamp(160px,30vw,440px);transform:rotate(-14deg)}
+.home-watermarks .wm-secondary{top:62%;left:-5%;width:clamp(95px,16vw,205px);transform:rotate(13deg)}
+.home-watermarks span{font-size:clamp(70px,17vw,220px);opacity:.10;line-height:1}
+.home-watermarks .wm-leaf{top:34%;left:4%;color:#2f9357}
+.home-watermarks .wm-food{top:59%;right:4%;color:#147ad6}
+.home-watermarks .wm-culture{top:79%;left:43%;color:#8853ca}
+.home-page .about-section{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(16px,3vw,36px);align-items:stretch}
+.home-page .home-gallery{min-width:0;border-radius:20px;isolation:isolate}
+.home-page .home-gallery .carousel-viewport{min-height:290px;height:100%}
+.home-page .home-gallery .carousel-slide{position:absolute;inset:0;height:100%}
+.home-page .home-gallery img{width:100%;height:100%;object-fit:cover}
+.home-photo-label,.carousel-pause{position:absolute;z-index:3;bottom:12px;border:0;border-radius:6px;padding:5px 10px;background:#142230dc;color:#fff;font-size:.76rem}
+.home-photo-label{left:12px}.carousel-pause{right:12px;cursor:pointer}
+.home-page .dept-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+.project-callout{display:flex;align-items:center;justify-content:space-between;gap:14px;border-radius:20px;background:#20344d;color:#fff;padding:clamp(20px,5vw,50px);box-shadow:0 12px 34px #09203326}
+.project-callout h2,.project-callout p{margin:4px 0}.project-callout .eyebrow{color:#accde0}.project-arrow{font-size:clamp(28px,5vw,62px);line-height:1}
+.project-callout:hover{background:#274560}.project-callout:focus-visible{outline:3px solid #12557a;outline-offset:4px}
+@media(max-width:650px){.home-page .about-section{grid-template-columns:minmax(0,1fr);padding-block:24px 32px}.home-page .home-gallery .carousel-viewport{min-height:0;height:clamp(170px,52vw,275px)}.home-page .dept-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:365px){.home-page .dept-grid{grid-template-columns:minmax(0,1fr)}}
+.project-callout .project-arrow{width:clamp(27px,5vw,56px);height:auto;flex:none}
+@media(max-width:650px){.home-page .dept-card{padding-inline:clamp(10px,3vw,18px)}.home-page .dept-card h3{font-size:clamp(16px,4.1vw,25px);overflow-wrap:anywhere}}

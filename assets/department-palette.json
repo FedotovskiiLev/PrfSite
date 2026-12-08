@@ -47,5 +47,19 @@
     "brand": "#6D3AA6",
     "soft": "#F2ECFA",
     "on": "#FFFFFF"
+  },
+  "social": {
+    "name": "Социальный отдел",
+    "accent": "#C56536",
+    "brand": "#93451f",
+    "soft": "#FCEEE5",
+    "on": "#FFFFFF"
+  },
+  "info": {
+    "name": "Информационный отдел",
+    "accent": "#596AC3",
+    "brand": "#434f9e",
+    "soft": "#EDEFFB",
+    "on": "#FFFFFF"
   }
 }

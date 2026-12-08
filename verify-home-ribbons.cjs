@@ -3,12 +3,12 @@ const html=fs.readFileSync('index.html','utf8');
 const css=fs.readFileSync('assets/home-ribbons.css','utf8');
 const palette=JSON.parse(fs.readFileSync('assets/department-palette.json','utf8'));
 const ribbons=[...html.matchAll(/<path pathLength="1" data-ribbon="([^"]+)"[^>]+stroke="([^"]+)"/g)];
-assert.equal(ribbons.length,7);
-assert.equal(new Set(ribbons.map(r=>r[1])).size,7);
+assert.equal(ribbons.length,Object.keys(palette).length);
+assert.equal(new Set(ribbons.map(r=>r[1])).size,Object.keys(palette).length);
 for(const [,id,color] of ribbons)assert.equal(color,palette[id].accent);
 assert.match(html,/<\/header><div class="home-scene"><div class="home-ribbons" aria-hidden="true">/);
 assert.match(html,/<\/footer><\/div><script id="home-ribbon-reveal">/);
-assert.equal((html.match(/V1800"/g)||[]).length,7);
+assert.equal((html.match(/V1800"/g)||[]).length,Object.keys(palette).length);
 assert.match(html,/<g fill="none" stroke-width="8">/);
 assert.match(css,/ribbon-descend 3s/);
 assert.match(css,/stroke-dasharray:1/);
@@ -30,7 +30,7 @@ assert.match(css,/:focus-visible/);
 assert.match(css,/content:'';display:block;height:4px/);
 const headerColors=[...css.split('.home-page .header{')[0].matchAll(/#[0-9A-F]{6}/g)].map(m=>m[0]);
 assert.deepEqual(headerColors,ribbons.map(r=>r[2]));
-console.log('PASS: seven palette colors, full-page placement, translucent panels, one-shot motion, reduced-motion and mobile rules; navigation preserved.');
+console.log('PASS: all nine palette colors, full-page placement, translucent panels, one-shot motion, reduced-motion and mobile rules; navigation preserved.');
 // Conservative compositing: a full saturated ribbon under the most transparent
 // card, without counting blur or the white highlight as readability assistance.
 const rgb=h=>h.slice(1).match(/../g).map(x=>parseInt(x,16)/255);
