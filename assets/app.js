@@ -44,21 +44,24 @@ document.querySelectorAll('[data-carousel]').forEach(carousel=>{
 // The home gallery alone rotates; it pauses for reading, focus, mouse hover,
  // hidden tabs and reduced motion. A manual pause survives hover/focus changes.
 document.querySelectorAll('[data-carousel][data-autoplay]').forEach(gallery => {
- const button = gallery.querySelector('[data-autoplay-toggle]');
  const next = gallery.querySelector('[data-next]');
- if (!button || !next || gallery.querySelectorAll('.carousel-slide').length < 2) return;
+ if (!next || gallery.querySelectorAll('.carousel-slide').length < 2) return;
  const motion = matchMedia('(prefers-reduced-motion: reduce)');
  let manual = false, hovering = false, timer;
  function refresh() {
   clearInterval(timer);
-  button.hidden = motion.matches;
-  button.textContent = manual ? 'Продолжить' : 'Пауза';
   const status = gallery.querySelector('.carousel-count');
   const rotating = !manual && !motion.matches && !document.hidden && !hovering && !gallery.matches(':focus-within');
   status?.setAttribute('aria-live', rotating ? 'off' : 'polite');
-  if (rotating) timer = setInterval(() => next.click(), Math.max(3000, Number(gallery.dataset.autoplay) || 6500));
+  if (rotating) timer = setInterval(() => next.click(), Math.max(3000, Number(gallery.dataset.autoplay) || 8500));
  }
- button.addEventListener('click', () => { manual = !manual; refresh(); });
+ gallery.addEventListener('keydown', event => {
+  if (event.target === gallery && event.key === ' ' && !event.repeat) {
+   event.preventDefault();
+   manual = !manual;
+   refresh();
+  }
+ });
  gallery.addEventListener('pointerenter', event => { if(event.pointerType === 'mouse') { hovering = true; refresh(); } });
  gallery.addEventListener('pointerleave', event => { if(event.pointerType === 'mouse') { hovering = false; refresh(); } });
  gallery.addEventListener('focusin', refresh);

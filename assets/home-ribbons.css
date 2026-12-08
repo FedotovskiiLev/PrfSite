@@ -17,7 +17,7 @@
 .home-page #departments .section-heading{padding:20px 28px}
 .home-page .footer{background:rgba(255,255,255,.78)}
 @media(prefers-reduced-motion:no-preference){
- .home-ribbons path{stroke-dasharray:1;stroke-dashoffset:0;animation:ribbon-descend 3s cubic-bezier(.3,0,.2,1) both}
+ .home-ribbons path{stroke-dasharray:1;stroke-dashoffset:0;animation:ribbon-descend 3.6s cubic-bezier(.3,0,.2,1) both}
  /* Blocks are visible without JS; geometry-based reveal progressively enhances them. */
  /* Keyboard navigation must never land on an invisible animated panel. */
  .home-page .text-hero>div:focus-within,.home-page .text-about .about-copy:focus-within{animation:none}
@@ -89,8 +89,6 @@
 .home-page .home-gallery .carousel-viewport{min-height:290px;height:100%}
 .home-page .home-gallery .carousel-slide{position:absolute;inset:0;height:100%}
 .home-page .home-gallery img{width:100%;height:100%;object-fit:cover}
-.home-photo-label,.carousel-pause{position:absolute;z-index:3;bottom:12px;border:0;border-radius:6px;padding:5px 10px;background:#142230dc;color:#fff;font-size:.76rem}
-.home-photo-label{left:12px}.carousel-pause{right:12px;cursor:pointer}
 .home-page .dept-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
 .project-callout{display:flex;align-items:center;justify-content:space-between;gap:14px;border-radius:20px;background:#20344d;color:#fff;padding:clamp(20px,5vw,50px);box-shadow:0 12px 34px #09203326}
 .project-callout h2,.project-callout p{margin:4px 0}.project-callout .eyebrow{color:#accde0}.project-arrow{font-size:clamp(28px,5vw,62px);line-height:1}

@@ -10,7 +10,7 @@ assert.match(html,/<\/header><div class="home-scene"><div class="home-ribbons" a
 assert.match(html,/<\/footer><\/div><script id="home-ribbon-reveal">/);
 assert.equal((html.match(/V1800"/g)||[]).length,Object.keys(palette).length);
 assert.match(html,/<g fill="none" stroke-width="8">/);
-assert.match(css,/ribbon-descend 3s/);
+assert.match(css,/ribbon-descend 3\.6s/);
 assert.match(css,/stroke-dasharray:1/);
 assert.match(css,/position:absolute;inset:0;z-index:-1/);
 assert.match(css,/height:100%/);
@@ -19,7 +19,7 @@ assert.doesNotMatch(css,/animation:ribbon-copy-in/);
 assert.match(html,/getScreenCTM/);
 assert.match(html,/getPointAtLength/);
 assert.match(html,/duration:250,delay:deadline-elapsed/);
-assert.match(html,/setTimeout\(stop,3400\)/);
+assert.match(html,/setTimeout\(stop,4050\)/);
 assert.match(css,/@media\(prefers-reduced-motion:no-preference\)/);
 assert.doesNotMatch(css,/infinite/);
 assert.match(css,/pointer-events:none/);
@@ -51,7 +51,7 @@ function exercise(height,reduced=false){
  vm.runInNewContext(source,context);
  if(reduced){assert.ok(panels.every(p=>!p.calls.length));return;}
  const delays=panels.map(p=>p.calls[0].delay);
- assert.ok(delays.every((v,i)=>v>=0&&v<3000&&(!i||v>delays[i-1])));
+ assert.ok(delays.every((v,i)=>v>=0&&v<3600&&(!i||v>delays[i-1])));
  assert.ok(panels.every(p=>p.calls[0].duration===250));
  return delays;
 }
@@ -62,3 +62,6 @@ console.log('PASS: geometry-based stagger at desktop/mobile page heights; reduce
 assert.match(html,/<p>Больше скидок Богу скидок!<\/p>/);
 assert.doesNotMatch(html,/<div class="demo-bar">/);
 assert.doesNotMatch(source,/addEventListener\('scroll'/);
+
+assert.doesNotMatch(html, /data-autoplay-toggle|home-photo-label/);
+assert.match(html, /data-autoplay="8500"/);
