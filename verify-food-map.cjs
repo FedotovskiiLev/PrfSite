@@ -44,6 +44,6 @@ for (const [venue, file] of [[gk, '1.html'], [kpm, '2.html']]) {
   const html = fs.readFileSync(__dirname + '/departments/food/canteens/' + file, 'utf8');
   assert(html.includes('<h1>' + venue.name + '</h1>'));
   assert(html.includes(venue.hoursLabel));
-  for (const label of ['Демонстрационный профиль', 'Камеры', 'Акты проверок', 'Новости столовой', '../index.html#food-map']) assert(html.includes(label));
+  for (const label of ['Расписание не подтверждено', 'Камеры', 'Акты проверок', 'Новости столовой', '../index.html#food-map']) assert(html.includes(label));
 }
 console.log('PASS: both marker profiles match venue names and demo hours; missing real resources explicitly labeled.');
