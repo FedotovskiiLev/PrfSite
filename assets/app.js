@@ -11,11 +11,37 @@ document.querySelectorAll('[data-carousel]').forEach(carousel=>{
  const counter=carousel.querySelector('.carousel-count');
  if(!slides.length)return;
  let current=0;
+ let dissolveTimer;
+ const motion=matchMedia('(prefers-reduced-motion: reduce)');
+ const isHome=carousel.matches('.home-page .home-gallery');
+ function settle(){
+  clearTimeout(dissolveTimer);
+  slides.forEach((slide,i)=>{
+   slide.hidden=i!==current;
+   slide.removeAttribute('data-dissolve-in');
+   slide.removeAttribute('data-dissolve-out');
+   slide.removeAttribute('aria-hidden');
+  });
+ }
  function show(index){
-  current=(index+slides.length)%slides.length;
-  slides.forEach((slide,i)=>{slide.hidden=i!==current});
+  const target=(index+slides.length)%slides.length;
+  if(target===current)return;
+  settle();
+  const outgoing=slides[current];
+  current=target;
+  const incoming=slides[current];
+  if(isHome&&!motion.matches){
+   outgoing.setAttribute('data-dissolve-out','');
+   outgoing.setAttribute('aria-hidden','true');
+   incoming.setAttribute('data-dissolve-in','');
+   incoming.hidden=false;
+   // Eager loading plus keeping the previous frame avoids flashing the canvas.
+   dissolveTimer=setTimeout(settle,560);
+  }else{
+   settle();
+  }
   dots.forEach((dot,i)=>dot.setAttribute('aria-pressed',String(i===current)));
-  counter.textContent=`${current+1} / ${slides.length}`;
+  if(counter)counter.textContent=`${current+1} / ${slides.length}`;
  }
  carousel.querySelector('[data-prev]').addEventListener('click',()=>show(current-1));
  carousel.querySelector('[data-next]').addEventListener('click',()=>show(current+1));
@@ -25,6 +51,7 @@ document.querySelectorAll('[data-carousel]').forEach(carousel=>{
    event.preventDefault();show(current+(event.key==='ArrowRight'?1:-1));
   }
  });
+ if(isHome)motion.addEventListener('change',settle);
  const viewport=carousel.querySelector('.carousel-viewport');
  let start=null;
  viewport.addEventListener('pointerdown',event=>{

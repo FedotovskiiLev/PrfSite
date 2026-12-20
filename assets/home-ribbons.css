@@ -2,7 +2,7 @@
    The decoration never receives input; content stays in normal document flow. */
 .home-page .header::after{
  content:'';display:block;height:4px;
- background:linear-gradient(to right,#DF3E3E 0.0000% 11.1111%,#E34892 11.1111% 22.2222%,#F2CA36 22.2222% 33.3333%,#2F9357 33.3333% 44.4444%,#147AD6 44.4444% 55.5556%,#168B8D 55.5556% 66.6667%,#8853CA 66.6667% 77.7778%,#C56536 77.7778% 88.8889%,#596AC3 88.8889% 100.0000%)
+ background:linear-gradient(to right,#DA934E 0.0000% 11.1111%,#D15B93 11.1111% 22.2222%,#F2CA36 22.2222% 33.3333%,#67A66E 33.3333% 44.4444%,#C98791 44.4444% 55.5556%,#DC6867 55.5556% 66.6667%,#B86E9B 66.6667% 77.7778%,#E5BE3C 77.7778% 88.8889%,#73A9CF 88.8889% 100.0000%)
 }
 .home-page .header{border-bottom:0}
 .home-scene{position:relative;isolation:isolate}
@@ -81,9 +81,9 @@
 .home-watermarks .wm-main{top:2%;right:-2%;width:clamp(160px,30vw,440px);transform:rotate(-14deg)}
 .home-watermarks .wm-secondary{top:62%;left:-5%;width:clamp(95px,16vw,205px);transform:rotate(13deg)}
 .home-watermarks span{font-size:clamp(70px,17vw,220px);opacity:.10;line-height:1}
-.home-watermarks .wm-leaf{top:34%;left:4%;color:#2f9357}
-.home-watermarks .wm-food{top:59%;right:4%;color:#147ad6}
-.home-watermarks .wm-culture{top:79%;left:43%;color:#8853ca}
+.home-watermarks .wm-leaf{top:34%;left:4%;color:#67A66E}
+.home-watermarks .wm-food{top:59%;right:4%;color:#C98791}
+.home-watermarks .wm-culture{top:79%;left:43%;color:#B86E9B}
 .home-page .about-section{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(16px,3vw,36px);align-items:stretch}
 .home-page .home-gallery{min-width:0;border-radius:20px;isolation:isolate}
 .home-page .home-gallery .carousel-viewport{min-height:290px;height:100%}
@@ -97,3 +97,11 @@
 @media(max-width:365px){.home-page .dept-grid{grid-template-columns:minmax(0,1fr)}}
 .project-callout .project-arrow{width:clamp(27px,5vw,56px);height:auto;flex:none}
 @media(max-width:650px){.home-page .dept-card{padding-inline:clamp(10px,3vw,18px)}.home-page .dept-card h3{font-size:clamp(16px,4.1vw,25px);overflow-wrap:anywhere}}
+
+/* The outgoing slide stays opaque below the incoming image only during the fade. */
+.home-page .home-gallery .carousel-slide[data-dissolve-out]{z-index:1;pointer-events:none;animation:none}
+.home-page .home-gallery .carousel-slide[data-dissolve-in]{z-index:2;animation:home-dissolve .52s ease-in-out both}
+.home-page .home-gallery .carousel-controls{z-index:3}
+.home-page .dept-top{justify-content:flex-end}
+@keyframes home-dissolve{from{opacity:0}to{opacity:1}}
+@media(prefers-reduced-motion:reduce){.home-page .home-gallery .carousel-slide[data-dissolve-in]{animation:none}}

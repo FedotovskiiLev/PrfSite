@@ -23,13 +23,13 @@
 h1{font-weight:800}h2{font-weight:750;font-size:clamp(32px,4vw,48px)}h3{font-weight:750} .eyebrow{font-weight:800;letter-spacing:.1em}.dept-card{border-width:2px}.dept-card h3{font-size:28px}.arrow-icon{stroke-width:2.3}.food-hero{display:grid;grid-template-columns:1.3fr 1fr;gap:40px;align-items:center;padding:54px 0}.food-hero h1{font-size:clamp(48px,7vw,88px);line-height:1.03}.food-hero h1 span{color:var(--brand)}.lead{font-size:22px}.hero-dish{background:var(--soft);border-radius:32px;padding:32px;color:var(--brand);display:flex;align-items:center;justify-content:center;gap:20px;min-height:260px;transform:rotate(-2deg)}.hero-dish span{font-size:100px}.hero-dish b{font-size:26px;line-height:1.2}.culture-art span{font-size:130px}.button{font-size:16px;font-weight:750;border-radius:12px;padding:16px 22px}.button:disabled{cursor:not-allowed;opacity:.55}.news-preview{background:var(--soft);border-radius:24px;padding:30px;display:flex;align-items:center;justify-content:space-between;gap:25px}.news-preview .eyebrow{margin-bottom:12px}.news-preview h2{margin-bottom:12px}.news-preview p{margin:0;max-width:600px}.news-preview .button{flex-shrink:0}.demo-pill{border:2px solid var(--brand);color:var(--brand);padding:6px 12px;border-radius:20px;font-size:12px;font-weight:700}.map-layout{display:grid;grid-template-columns:1.25fr 1fr;gap:24px}.campus-map{height:350px;position:relative;overflow:hidden;border:2px solid #dadfd5;border-radius:20px;background:repeating-linear-gradient(0deg,transparent,transparent 39px,#e0e7dc 40px),repeating-linear-gradient(90deg,#eef3e9,#eef3e9 39px,#e0e7dc 40px)}.map-path{position:absolute;width:120%;height:65px;background:#faf9f6;top:45%;left:-10%;transform:rotate(-26deg);border:3px solid #d7dfd0}.map-label{position:absolute;bottom:12px;left:15px;color:#596251;font-size:13px}.map-pin{position:absolute;transform:translate(-50%,-50%);width:44px;height:44px;background:#626770;color:white;border:4px solid white;box-shadow:0 3px 10px #0002;border-radius:50%;font-weight:800}.map-pin.open{background:#247242}.map-pin[aria-pressed=true]{outline:3px solid var(--brand);outline-offset:3px}.time-controls{padding:20px 4px}.time-controls label{display:flex;justify-content:space-between;font-weight:750}.time-controls input{width:100%;accent-color:var(--brand);margin:16px 0}.time-ticks{display:flex;justify-content:space-between;font-size:12px;color:var(--muted)}.text-button{border:0;background:none;color:var(--brand);text-decoration:underline;padding:10px 0}.place-card{background:white;border:2px solid var(--soft);border-radius:20px;padding:25px}.place-card h3{font-size:28px}.place-card dt{font-weight:750;font-size:13px}.place-card dd{margin:4px 0 16px;color:var(--muted)}.resource-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:20px}.resource-grid>div{background:var(--soft);padding:12px;border-radius:12px}.resource-grid p{font-size:12px;margin:6px 0 0}.social-section{border-top:2px solid var(--line);padding:40px 0 60px}.empty-state{border:2px dashed var(--line);border-radius:20px;padding:32px;margin-bottom:30px}.fine{font-size:13px;margin-top:12px}.section-heading{flex-wrap:wrap}@media(max-width:760px){.food-hero,.map-layout{grid-template-columns:1fr}.food-hero{padding:35px 0;gap:24px}.hero-dish{min-height:160px}.hero-dish span{font-size:70px}.hero-dish b{font-size:23px}.news-preview{align-items:flex-start;flex-direction:column;padding:24px}.news-preview .button{white-space:normal}.campus-map{height:290px}.place-card{padding:20px}.section{padding-top:44px;padding-bottom:44px}.header-inner{gap:12px}.header-channel{font-size:11px;padding:8px}.footer-row,.footer-links{flex-wrap:wrap}.empty-state{padding:22px}.section-heading{gap:12px}}@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 
 /* Stable department identity: independent of card position, inherited by subsites. */
-[data-department="food"]{--accent:#147AD6;--brand:#1264AD;--soft:#EAF3FF;--on-accent:#FFFFFF}
-[data-department="green"]{--accent:#2F9357;--brand:#246B40;--soft:#E9F5EC;--on-accent:#FFFFFF}
-[data-department="events"]{--accent:#E34892;--brand:#A92462;--soft:#FDEBF3;--on-accent:#FFFFFF}
+[data-department="food"]{--accent:#C98791;--brand:#8C4350;--soft:#FAEDF0;--on-accent:#FFFFFF}
+[data-department="green"]{--accent:#67A66E;--brand:#306341;--soft:#EBF6EC;--on-accent:#FFFFFF}
+[data-department="events"]{--accent:#D15B93;--brand:#942853;--soft:#FCECF4;--on-accent:#FFFFFF}
 [data-department="travel"]{--accent:#F2CA36;--brand:#785B00;--soft:#FFF7D7;--on-accent:#302800}
-[data-department="promo"]{--accent:#DF3E3E;--brand:#B3262A;--soft:#FDECEC;--on-accent:#FFFFFF}
-[data-department="legal"]{--accent:#168B8D;--brand:#116B6D;--soft:#E6F5F4;--on-accent:#FFFFFF}
-[data-department="culture"]{--accent:#8853CA;--brand:#6D3AA6;--soft:#F2ECFA;--on-accent:#FFFFFF}
+[data-department="promo"]{--accent:#DA934E;--brand:#884619;--soft:#FCF0E3;--on-accent:#FFFFFF}
+[data-department="legal"]{--accent:#DC6867;--brand:#A32E35;--soft:#FCEEED;--on-accent:#FFFFFF}
+[data-department="culture"]{--accent:#B86E9B;--brand:#803964;--soft:#F8EDF5;--on-accent:#FFFFFF}
 body[data-department] .header:after{background:var(--accent)}
 body[data-department] .page-head h1{color:var(--brand)}
 body[data-department] .hero-panel{background:var(--soft)}
@@ -41,9 +41,9 @@ body[data-department="travel"] .button:not(.secondary){background:var(--accent);
 .dept-card[data-department]:hover{background:var(--soft);box-shadow:inset 0 0 0 2px var(--accent)}
 body[data-department] .button.secondary{border-color:var(--brand);color:var(--brand)}
 
-/* Food keeps a cool canvas, including map-loading and empty-state surfaces.
+/* Food uses a lightly tinted canvas, including map-loading and empty-state surfaces.
    Tile imagery retains the map provider's original colors. */
-body[data-department="food"]{--paper:#F7FAFF;--line:#D4E2F2}
+body[data-department="food"]{--paper:#FFF9FA;--line:#EBD9DE}
 body[data-department="food"] .notice{background:var(--soft)}
 body[data-department="food"] .food-real-map{background:var(--soft);border-color:var(--line)}
 
@@ -69,5 +69,5 @@ body[data-department="food"] .map-layout:has(.food-venue-choices)>.place-card{gr
 .site-nav a:hover,.site-nav a[aria-current=page]{color:var(--brand);text-decoration:underline;text-underline-offset:5px}
 .site-nav a:focus-visible,.carousel-pause:focus-visible{outline:3px solid var(--brand);outline-offset:4px}
 @media(max-width:600px){.header-inner:has(.site-nav){flex-wrap:wrap;justify-content:flex-start;gap:3px;min-height:auto;padding-block:8px}.header-inner .site-nav{margin:0;flex-basis:100%;justify-content:space-between;gap:7px}.site-nav a{font-size:clamp(.72rem,3.2vw,.9rem);padding-block:10px}}
-[data-department="social"]{--accent:#C56536;--brand:#93451f;--soft:#FCEEE5;--on:#fff}
-[data-department="info"]{--accent:#596AC3;--brand:#434f9e;--soft:#EDEFFB;--on:#fff}
+[data-department="social"]{--accent:#E5BE3C;--brand:#705400;--soft:#FFF7D6;--on:#fff}
+[data-department="info"]{--accent:#73A9CF;--brand:#205D82;--soft:#EBF5FC;--on:#fff}

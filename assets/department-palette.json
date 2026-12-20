@@ -1,23 +1,23 @@
 {
   "food": {
     "name": "Физтех.Еда",
-    "accent": "#147AD6",
-    "brand": "#1264AD",
-    "soft": "#EAF3FF",
+    "accent": "#C98791",
+    "brand": "#8C4350",
+    "soft": "#FAEDF0",
     "on": "#FFFFFF"
   },
   "green": {
     "name": "GreenTech",
-    "accent": "#2F9357",
-    "brand": "#246B40",
-    "soft": "#E9F5EC",
+    "accent": "#67A66E",
+    "brand": "#306341",
+    "soft": "#EBF6EC",
     "on": "#FFFFFF"
   },
   "events": {
     "name": "КМО",
-    "accent": "#E34892",
-    "brand": "#A92462",
-    "soft": "#FDEBF3",
+    "accent": "#D15B93",
+    "brand": "#942853",
+    "soft": "#FCECF4",
     "on": "#FFFFFF"
   },
   "travel": {
@@ -29,37 +29,37 @@
   },
   "promo": {
     "name": "Физтех Промо",
-    "accent": "#DF3E3E",
-    "brand": "#B3262A",
-    "soft": "#FDECEC",
+    "accent": "#DA934E",
+    "brand": "#884619",
+    "soft": "#FCF0E3",
     "on": "#FFFFFF"
   },
   "legal": {
     "name": "Правовой",
-    "accent": "#168B8D",
-    "brand": "#116B6D",
-    "soft": "#E6F5F4",
+    "accent": "#DC6867",
+    "brand": "#A32E35",
+    "soft": "#FCEEED",
     "on": "#FFFFFF"
   },
   "culture": {
     "name": "Культурный физтех",
-    "accent": "#8853CA",
-    "brand": "#6D3AA6",
-    "soft": "#F2ECFA",
+    "accent": "#B86E9B",
+    "brand": "#803964",
+    "soft": "#F8EDF5",
     "on": "#FFFFFF"
   },
   "social": {
     "name": "Социальный отдел",
-    "accent": "#C56536",
-    "brand": "#93451f",
-    "soft": "#FCEEE5",
+    "accent": "#E5BE3C",
+    "brand": "#705400",
+    "soft": "#FFF7D6",
     "on": "#FFFFFF"
   },
   "info": {
     "name": "Информационный отдел",
-    "accent": "#596AC3",
-    "brand": "#434f9e",
-    "soft": "#EDEFFB",
+    "accent": "#73A9CF",
+    "brand": "#205D82",
+    "soft": "#EBF5FC",
     "on": "#FFFFFF"
   }
 }

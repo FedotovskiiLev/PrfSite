@@ -26,3 +26,25 @@
 }
 .department-after .carousel-slide{height:auto}
 .department-after .carousel-slide img{height:auto}
+
+/* Expand the hero photo column, keeping the story and buttons readable. */
+body[data-department] .food-hero:has(>.department-review-gallery){
+ grid-template-columns:minmax(0,1fr) minmax(0,1.35fr);gap:clamp(24px,4vw,48px)
+}
+.food-hero>.department-review-gallery{max-width:none}
+.food-hero>.department-review-gallery .carousel-controls{
+ position:absolute;inset:0;pointer-events:none;padding:0 12px;background:none
+}
+.food-hero>.department-review-gallery .carousel-arrow{
+ pointer-events:auto;color:#fff;border:0;border-radius:9px;background:#101925aa;
+ filter:drop-shadow(0 1px 3px #0009)
+}
+.food-hero>.department-review-gallery .carousel-arrow:hover{background:#101925e8}
+.food-hero>.department-review-gallery .carousel-arrow:focus-visible{outline:2px solid white;outline-offset:2px}
+.food-hero>.department-review-gallery .carousel-count{
+ position:absolute;bottom:10px;right:12px;padding:4px 8px;color:#fff;
+ background:#101925e8;border-radius:999px
+}
+@media(max-width:760px){
+ body[data-department] .food-hero:has(>.department-review-gallery){grid-template-columns:minmax(0,1fr)}
+}
